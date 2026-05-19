@@ -1,0 +1,1419 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Golden Brain — Panduan Aktivasi Otak Anak Sebelum Usia 10</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Lora:ital@1&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --gold: #C8922A;
+    --gold-hover: #A87420;
+    --gold-light: #F0C060;
+    --charcoal: #1E1E2E;
+    --charcoal-soft: #2A2A3E;
+    --cream: #FAF6EF;
+    --cream-alt: #F0EBE3;
+    --sage: #7BA694;
+    --blue: #5B8DB8;
+    --text-main: #1E1E2E;
+    --text-muted: #6B6B7B;
+    --border: #E2D9CC;
+    --white: #FFFFFF;
+    --font: 'Plus Jakarta Sans', sans-serif;
+    --font-serif: 'Lora', serif;
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 20px;
+    --radius-xl: 28px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font);
+    background: var(--cream);
+    color: var(--text-main);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  img { max-width: 100%; display: block; }
+
+  /* ─── STICKY HEADER ─── */
+  .sticky-header {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    background: var(--charcoal);
+    padding: 12px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 999;
+    transform: translateY(-100%);
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+  }
+  .sticky-header.visible { transform: translateY(0); }
+  .sticky-header .sh-title {
+    color: var(--white);
+    font-weight: 700;
+    font-size: 15px;
+  }
+  .sticky-header .sh-price {
+    color: var(--gold);
+    font-weight: 800;
+    font-size: 15px;
+  }
+  .sticky-header .sh-cta {
+    background: var(--gold);
+    color: var(--white);
+    font-family: var(--font);
+    font-weight: 700;
+    font-size: 13px;
+    padding: 8px 20px;
+    border: none;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease;
+    white-space: nowrap;
+  }
+  .sticky-header .sh-cta:hover {
+    background: var(--gold-hover);
+    transform: translateY(-1px);
+  }
+
+  /* ─── SECTION BASE ─── */
+  section { width: 100%; }
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+  .container-narrow {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+  .section-pad { padding: 96px 0; }
+  .section-pad-sm { padding: 72px 0; }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(36px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes pulseGlow {
+    0%,100% { box-shadow: 0 4px 20px rgba(200,146,42,0.35), 0 0 0 0 rgba(200,146,42,0); }
+    50% { box-shadow: 0 4px 40px rgba(200,146,42,0.65), 0 0 0 6px rgba(200,146,42,0.08); }
+  }
+  @keyframes shimmer {
+    0% { background-position: -200% center; }
+    100% { background-position: 200% center; }
+  }
+  @keyframes float {
+    0%,100% { transform: translateY(0px); }
+    50% { transform: translateY(-8px); }
+  }
+  @keyframes grainMove {
+    0% { transform: translate(0,0); }
+    100% { transform: translate(-5%,-5%); }
+  }
+
+  .fade-up {
+    opacity: 0;
+    transform: translateY(36px);
+    transition: opacity 0.65s cubic-bezier(0.22,1,0.36,1), transform 0.65s cubic-bezier(0.22,1,0.36,1);
+  }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+  .fade-up:nth-child(2) { transition-delay: 0.1s; }
+  .fade-up:nth-child(3) { transition-delay: 0.2s; }
+  .fade-up:nth-child(4) { transition-delay: 0.3s; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  /* ─── HERO SECTION ─── */
+  .hero {
+    background: var(--charcoal);
+    position: relative;
+    overflow: hidden;
+    padding: 120px 0 96px;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: 
+      radial-gradient(ellipse 60% 50% at 70% 50%, rgba(200,146,42,0.12) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 60% at 10% 80%, rgba(91,141,184,0.08) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .hero-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 40px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+    align-items: center;
+  }
+  .hero-left { position: relative; z-index: 2; }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(200,146,42,0.15);
+    border: 1px solid rgba(200,146,42,0.3);
+    color: var(--gold-light);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    border-radius: 100px;
+    margin-bottom: 28px;
+    animation: fadeUp 0.6s cubic-bezier(0.22,1,0.36,1) 0.1s both;
+  }
+  .hero-badge::before {
+    content: '';
+    width: 6px; height: 6px;
+    background: var(--gold);
+    border-radius: 50%;
+  }
+
+  .hero-h1 {
+    font-size: clamp(36px, 5vw, 62px);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+    color: var(--white);
+    margin-bottom: 24px;
+    animation: fadeUp 0.65s cubic-bezier(0.22,1,0.36,1) 0.2s both;
+  }
+  .hero-h1 span {
+    background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-sub {
+    font-size: clamp(15px, 1.8vw, 18px);
+    line-height: 1.7;
+    color: rgba(255,255,255,0.72);
+    margin-bottom: 40px;
+    animation: fadeUp 0.65s cubic-bezier(0.22,1,0.36,1) 0.3s both;
+  }
+
+  .hero-cta-wrap {
+    animation: fadeUp 0.65s cubic-bezier(0.22,1,0.36,1) 0.4s both;
+  }
+
+  .cta-btn {
+    display: inline-block;
+    background: var(--gold);
+    color: var(--white);
+    font-family: var(--font);
+    font-weight: 700;
+    font-size: 17px;
+    padding: 20px 40px;
+    border-radius: var(--radius-md);
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    animation: pulseGlow 2.8s ease-in-out infinite;
+    transition: background 0.25s ease, transform 0.25s ease;
+    line-height: 1.2;
+  }
+  .cta-btn:hover {
+    background: var(--gold-hover);
+    transform: translateY(-3px);
+    animation: none;
+    box-shadow: 0 8px 32px rgba(200,146,42,0.55);
+  }
+  .cta-btn-sub {
+    font-size: 13px;
+    color: rgba(255,255,255,0.5);
+    margin-top: 12px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .cta-btn-sub span { display: flex; align-items: center; gap: 6px; }
+  .cta-btn-sub span::before { content: '✓'; color: var(--sage); font-weight: 700; }
+
+  .hero-right {
+    position: relative;
+    z-index: 2;
+    animation: fadeUp 0.65s cubic-bezier(0.22,1,0.36,1) 0.3s both;
+  }
+  .hero-img-wrap {
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    box-shadow: 0 32px 80px rgba(0,0,0,0.5), 0 0 0 1px rgba(200,146,42,0.2);
+    aspect-ratio: 4/5;
+    position: relative;
+  }
+  .hero-img-wrap img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    transition: transform 0.1s linear;
+  }
+  .hero-img-wrap::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(30,30,46,0.4) 0%, transparent 50%);
+  }
+  .hero-float-badge {
+    position: absolute;
+    bottom: 28px;
+    left: -20px;
+    background: var(--white);
+    border-radius: var(--radius-md);
+    padding: 14px 20px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+    z-index: 3;
+    animation: float 4s ease-in-out infinite;
+  }
+  .hero-float-badge .fbig { font-size: 22px; font-weight: 800; color: var(--gold); line-height: 1; }
+  .hero-float-badge .fsmall { font-size: 11px; color: var(--text-muted); font-weight: 500; margin-top: 2px; }
+
+  /* ─── PROBLEM SECTION ─── */
+  .problem-section {
+    background: var(--cream-alt);
+    padding: 96px 0;
+  }
+  .problem-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 40px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+  .problem-img-wrap {
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    aspect-ratio: 4/5;
+    box-shadow: 0 24px 60px rgba(0,0,0,0.15);
+    position: relative;
+  }
+  .problem-img-wrap img { width: 100%; height: 100%; object-fit: cover; }
+  .section-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .section-label::before {
+    content: '';
+    width: 24px; height: 2px;
+    background: var(--gold);
+    border-radius: 2px;
+  }
+  .section-h2 {
+    font-size: clamp(26px, 3.5vw, 42px);
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    color: var(--text-main);
+    margin-bottom: 24px;
+  }
+  .problem-quotes { margin: 32px 0; display: flex; flex-direction: column; gap: 14px; }
+  .pquote {
+    background: var(--white);
+    border-left: 3px solid var(--gold);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    padding: 14px 20px;
+    font-size: 15px;
+    font-style: italic;
+    color: var(--text-main);
+    line-height: 1.55;
+    font-family: var(--font-serif);
+  }
+  .problem-close {
+    font-size: 17px;
+    line-height: 1.7;
+    color: var(--text-main);
+  }
+  .problem-close strong { color: var(--gold); font-weight: 700; }
+
+  /* ─── REFRAME / BIG IDEA ─── */
+  .reframe-section {
+    background: var(--cream);
+    padding: 96px 0;
+  }
+  .reframe-inner { text-align: center; }
+  .reframe-inner .section-h2 { max-width: 700px; margin: 0 auto 24px; }
+  .reframe-inner .body-lead {
+    font-size: 18px;
+    line-height: 1.75;
+    color: var(--text-main);
+    max-width: 640px;
+    margin: 0 auto 56px;
+  }
+  .reframe-grid {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 32px;
+    align-items: center;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  .reframe-card {
+    background: var(--white);
+    border-radius: var(--radius-lg);
+    padding: 36px 32px;
+    border: 1px solid var(--border);
+    text-align: left;
+  }
+  .reframe-card.before { border-top: 4px solid #E8A020; }
+  .reframe-card.after  { border-top: 4px solid var(--sage); }
+  .reframe-tag {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 100px;
+    margin-bottom: 20px;
+    display: inline-block;
+  }
+  .reframe-tag.before-tag { background: #FFF3CD; color: #8B6914; }
+  .reframe-tag.after-tag  { background: #E8F5F2; color: #3D7A6A; }
+  .reframe-card ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .reframe-card ul li {
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--text-main);
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .reframe-card ul li::before { flex-shrink: 0; margin-top: 2px; font-weight: 700; }
+  .reframe-card.before ul li::before { content: '✗'; color: #C0392B; }
+  .reframe-card.after  ul li::before { content: '✓'; color: var(--sage); }
+  .reframe-arrow {
+    font-size: 32px;
+    color: var(--gold);
+    font-weight: 800;
+  }
+  .urgency-box {
+    background: var(--charcoal);
+    border-radius: var(--radius-lg);
+    padding: 40px 48px;
+    margin-top: 56px;
+    text-align: center;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+    position: relative;
+    overflow: hidden;
+  }
+  .urgency-box::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 70% 60% at 50% 50%, rgba(200,146,42,0.1) 0%, transparent 70%);
+  }
+  .urgency-box p {
+    font-size: 17px;
+    line-height: 1.7;
+    color: rgba(255,255,255,0.8);
+    position: relative;
+  }
+  .urgency-box strong { color: var(--gold-light); font-weight: 700; }
+
+  /* ─── MECHANISM ─── */
+  .mechanism-section {
+    background: var(--charcoal);
+    padding: 96px 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .mechanism-section::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 50% 80% at 50% 50%, rgba(200,146,42,0.07) 0%, transparent 70%);
+  }
+  .mechanism-inner { position: relative; z-index: 2; }
+  .mechanism-inner .section-label,
+  .mechanism-inner .section-h2 { color: var(--white); }
+  .mechanism-inner .section-label::before { background: var(--gold); }
+  .mechanism-inner .body-lead {
+    color: rgba(255,255,255,0.65);
+    font-size: 17px;
+    line-height: 1.75;
+    max-width: 580px;
+    margin: 0 auto 56px;
+  }
+  .mechanism-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 48px;
+  }
+  .mech-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: var(--radius-lg);
+    padding: 40px 32px;
+    transition: transform 0.3s ease, background 0.3s ease, border-color 0.3s ease;
+    cursor: default;
+  }
+  .mech-card:hover {
+    transform: translateY(-8px);
+    background: rgba(255,255,255,0.08);
+    border-color: rgba(200,146,42,0.4);
+  }
+  .mech-icon {
+    width: 56px; height: 56px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+    margin-bottom: 24px;
+  }
+  .mech-icon.blue  { background: rgba(91,141,184,0.2); }
+  .mech-icon.gold  { background: rgba(232,160,32,0.2); }
+  .mech-icon.green { background: rgba(123,166,148,0.2); }
+  .mech-name {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .mech-name.blue  { color: #7BB8E8; }
+  .mech-name.gold  { color: var(--gold-light); }
+  .mech-name.green { color: #9DC4B8; }
+  .mech-title {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 16px;
+    line-height: 1.3;
+  }
+  .mech-desc {
+    font-size: 15px;
+    line-height: 1.7;
+    color: rgba(255,255,255,0.6);
+  }
+
+  /* ─── SOCIAL PROOF ─── */
+  .proof-section {
+    background: var(--cream-alt);
+    padding: 96px 0;
+  }
+  .proof-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 48px;
+  }
+  .proof-card {
+    background: var(--white);
+    border-radius: var(--radius-lg);
+    padding: 28px;
+    border: 1px solid var(--border);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  .proof-card.visible { opacity: 1; transform: translateY(0); }
+  .proof-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(0,0,0,0.1); }
+  .proof-stars { color: var(--gold); font-size: 14px; margin-bottom: 12px; }
+  .proof-quote {
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--text-main);
+    font-family: var(--font-serif);
+    font-style: italic;
+    margin-bottom: 20px;
+  }
+  .proof-author { display: flex; align-items: center; gap: 12px; }
+  .proof-avatar {
+    width: 38px; height: 38px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--white);
+    flex-shrink: 0;
+  }
+  .proof-name { font-size: 14px; font-weight: 600; color: var(--text-main); }
+  .proof-role { font-size: 12px; color: var(--text-muted); }
+
+  /* ─── VALUE STACK ─── */
+  .value-section {
+    background: var(--charcoal);
+    padding: 96px 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .value-section::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 60% 70% at 80% 50%, rgba(200,146,42,0.1) 0%, transparent 65%);
+  }
+  .value-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 40px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+    position: relative;
+    z-index: 2;
+  }
+  .value-inner .section-label,
+  .value-inner .section-h2 { color: var(--white); }
+  .value-inner .section-label::before { background: var(--gold); }
+  .value-items { display: flex; flex-direction: column; gap: 20px; margin-top: 36px; }
+  .value-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: var(--radius-md);
+    padding: 20px 24px;
+    transition: background 0.3s ease, border-color 0.3s ease;
+  }
+  .value-item:hover { background: rgba(255,255,255,0.08); border-color: rgba(200,146,42,0.3); }
+  .value-icon-wrap {
+    width: 44px; height: 44px;
+    background: rgba(200,146,42,0.15);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+  .value-text-wrap {}
+  .value-item-name {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 4px;
+  }
+  .value-item-desc {
+    font-size: 13px;
+    color: rgba(255,255,255,0.5);
+    line-height: 1.5;
+  }
+  .value-badge {
+    display: inline-flex;
+    align-items: center;
+    background: rgba(200,146,42,0.2);
+    color: var(--gold-light);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    padding: 3px 8px;
+    border-radius: 100px;
+    margin-left: 8px;
+    vertical-align: middle;
+  }
+  .value-mockup-side {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+  }
+  .mockup-main {
+    width: 100%;
+    max-width: 380px;
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    box-shadow: 0 32px 80px rgba(0,0,0,0.5), 0 0 0 1px rgba(200,146,42,0.25);
+    animation: float 5s ease-in-out infinite;
+  }
+  .mockup-main img { width: 100%; display: block; }
+  .value-price-box {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(200,146,42,0.3);
+    border-radius: var(--radius-lg);
+    padding: 28px 32px;
+    text-align: center;
+    width: 100%;
+    max-width: 380px;
+  }
+  .price-label { font-size: 12px; color: rgba(255,255,255,0.5); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 8px; }
+  .price-main { font-size: 48px; font-weight: 800; color: var(--white); line-height: 1; }
+  .price-main span { font-size: 22px; color: var(--gold); }
+  .price-sub { font-size: 13px; color: rgba(255,255,255,0.45); margin-top: 6px; }
+  .price-cta {
+    width: 100%;
+    margin-top: 20px;
+    background: var(--gold);
+    color: var(--white);
+    font-family: var(--font);
+    font-weight: 700;
+    font-size: 16px;
+    padding: 18px 24px;
+    border: none;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: all 0.25s ease;
+    animation: pulseGlow 2.8s ease-in-out infinite;
+    line-height: 1.3;
+    text-align: center;
+    display: block;
+    text-decoration: none;
+  }
+  .price-cta:hover { background: var(--gold-hover); animation: none; transform: translateY(-2px); }
+  .trust-badges {
+    display: flex;
+    gap: 12px;
+    margin-top: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .trust-badge {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 12px;
+    color: rgba(255,255,255,0.5);
+    background: rgba(255,255,255,0.06);
+    padding: 6px 12px;
+    border-radius: 100px;
+    border: 1px solid rgba(255,255,255,0.1);
+  }
+  .trust-badge::before { content: '✓'; color: var(--sage); font-weight: 700; }
+
+  /* ─── HOW IT WORKS ─── */
+  .how-section {
+    background: var(--cream);
+    padding: 96px 0;
+  }
+  .how-steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+    margin-top: 56px;
+    position: relative;
+  }
+  .how-steps::before {
+    content: '';
+    position: absolute;
+    top: 36px;
+    left: calc(16.67% + 28px);
+    right: calc(16.67% + 28px);
+    height: 2px;
+    background: linear-gradient(to right, var(--gold), var(--gold-light), var(--sage));
+    z-index: 0;
+  }
+  .how-step { text-align: center; position: relative; z-index: 1; }
+  .how-num {
+    width: 72px; height: 72px;
+    background: var(--charcoal);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--gold);
+    margin: 0 auto 24px;
+    border: 3px solid var(--border);
+    position: relative;
+  }
+  .how-step:nth-child(2) .how-num { background: var(--gold); color: var(--white); border-color: var(--gold); }
+  .how-step-title { font-size: 18px; font-weight: 700; color: var(--text-main); margin-bottom: 12px; }
+  .how-step-day { font-size: 11px; font-weight: 600; color: var(--gold); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 8px; }
+  .how-step-desc { font-size: 15px; line-height: 1.65; color: var(--text-muted); }
+
+  /* ─── FAQ ─── */
+  .faq-section {
+    background: var(--cream-alt);
+    padding: 96px 0;
+  }
+  .faq-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 48px;
+    max-width: 900px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .faq-item {
+    background: var(--white);
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border);
+    overflow: hidden;
+  }
+  .faq-q {
+    width: 100%;
+    text-align: left;
+    background: none;
+    border: none;
+    padding: 20px 24px;
+    font-family: var(--font);
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text-main);
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    line-height: 1.4;
+    transition: background 0.2s ease;
+  }
+  .faq-q:hover { background: var(--cream); }
+  .faq-arrow {
+    flex-shrink: 0;
+    width: 20px; height: 20px;
+    border-radius: 50%;
+    background: var(--cream-alt);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    transition: transform 0.3s ease, background 0.2s ease;
+    margin-top: 2px;
+  }
+  .faq-item.open .faq-arrow { transform: rotate(180deg); background: var(--gold); color: var(--white); }
+  .faq-a {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s cubic-bezier(0.22,1,0.36,1), padding 0.3s ease;
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--text-muted);
+    padding: 0 24px;
+  }
+  .faq-item.open .faq-a { max-height: 300px; padding: 0 24px 20px; }
+
+  /* ─── CLOSING / URGENCY ─── */
+  .closing-section {
+    background: var(--charcoal);
+    padding: 0;
+    position: relative;
+    overflow: hidden;
+    min-height: 600px;
+    display: flex;
+    align-items: center;
+  }
+  .closing-bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+  }
+  .closing-bg img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    opacity: 0.25;
+    filter: saturate(0.5);
+  }
+  .closing-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(30,30,46,0.92) 0%, rgba(30,30,46,0.75) 100%);
+    z-index: 1;
+  }
+  .closing-content {
+    position: relative;
+    z-index: 2;
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 96px 40px;
+    text-align: center;
+  }
+  .closing-content .section-h2 { color: var(--white); margin-bottom: 24px; }
+  .closing-content p {
+    font-size: 18px;
+    line-height: 1.75;
+    color: rgba(255,255,255,0.72);
+    margin-bottom: 16px;
+  }
+  .closing-content strong { color: var(--gold-light); font-weight: 700; }
+  .closing-cta-wrap { margin-top: 48px; }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: #14141F;
+    padding: 32px 24px;
+    text-align: center;
+    font-size: 13px;
+    color: rgba(255,255,255,0.3);
+  }
+  footer a { color: rgba(255,255,255,0.4); text-decoration: none; }
+  footer a:hover { color: rgba(255,255,255,0.6); }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 1024px) {
+    .hero-inner,
+    .problem-inner,
+    .value-inner { grid-template-columns: 1fr; gap: 48px; }
+    .hero-inner { padding: 0 24px; }
+    .problem-inner { padding: 0 24px; }
+    .problem-inner .problem-img-wrap { max-width: 400px; margin: 0 auto; }
+    .mechanism-grid { grid-template-columns: 1fr; max-width: 480px; margin-left: auto; margin-right: auto; }
+    .proof-grid { grid-template-columns: 1fr; max-width: 480px; margin-left: auto; margin-right: auto; }
+    .how-steps { grid-template-columns: 1fr; max-width: 400px; margin-left: auto; margin-right: auto; }
+    .how-steps::before { display: none; }
+    .faq-grid { grid-template-columns: 1fr; }
+    .reframe-grid { grid-template-columns: 1fr; gap: 24px; }
+    .reframe-arrow { transform: rotate(90deg); text-align: center; }
+    .value-inner { padding: 0 24px; }
+    .value-mockup-side { max-width: 400px; margin: 0 auto; }
+  }
+
+  /* Mobile hero image — hidden by default, shown only on mobile */
+  .hero-img-mobile { display: none; }
+
+  .hero-img-wrap-mobile {
+    position: relative;
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    aspect-ratio: 4/5;
+    box-shadow: 0 24px 60px rgba(0,0,0,0.45), 0 0 0 1px rgba(200,146,42,0.2);
+  }
+  .hero-img-wrap-mobile img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+  }
+  .hero-img-wrap-mobile::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(30,30,46,0.35) 0%, transparent 50%);
+  }
+  .hero-float-badge-mobile {
+    position: absolute;
+    bottom: 20px;
+    left: 16px;
+    background: var(--white);
+    border-radius: var(--radius-md);
+    padding: 10px 16px;
+    box-shadow: 0 6px 24px rgba(0,0,0,0.25);
+    z-index: 3;
+  }
+  .hero-float-badge-mobile .fbig { font-size: 20px; font-weight: 800; color: var(--gold); line-height: 1; }
+  .hero-float-badge-mobile .fsmall { font-size: 10px; color: var(--text-muted); font-weight: 500; margin-top: 2px; }
+
+  @media (max-width: 1024px) {
+    /* Hide desktop right column image on tablet/mobile — mobile version is inside hero-left */
+    .hero-right { display: none; }
+    .hero-img-mobile { display: block; }
+  }
+
+  @media (max-width: 768px) {
+    .section-pad { padding: 64px 0; }
+    .hero { padding: 80px 0 64px; }
+    .hero-inner { padding: 0 20px; text-align: center; grid-template-columns: 1fr; }
+    .hero-badge { margin-left: auto; margin-right: auto; }
+    .cta-btn-sub { justify-content: center; }
+    .hero-float-badge { left: 10px; }
+    .hero-img-mobile { margin: 28px 0 0; }
+    .container { padding: 0 20px; }
+    .container-narrow { padding: 0 20px; }
+    .problem-inner { padding: 0 20px; }
+    .value-inner { padding: 0 20px; }
+    .closing-content { padding: 72px 20px; }
+    .how-step .how-num { width: 60px; height: 60px; font-size: 20px; }
+    .price-main { font-size: 40px; }
+    .sticky-header { flex-wrap: wrap; gap: 8px; }
+    .sticky-header .sh-title { font-size: 13px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ─── STICKY HEADER ─── -->
+<div class="sticky-header" id="stickyHeader">
+  <div>
+    <span class="sh-title">Golden Brain</span>
+    <span class="sh-price" style="margin-left:12px;">Rp127.000</span>
+  </div>
+  <button class="sh-cta" onclick="document.getElementById('mainCta').scrollIntoView({behavior:'smooth'})">
+    Mau Latih Otak Anakku →
+  </button>
+</div>
+
+
+<!-- ─── HERO ─── -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-left">
+      <div class="hero-badge">Panduan Parenting Praktis</div>
+      <h1 class="hero-h1">
+        Anakmu Bukan<br>Susah Diatur.<br>
+        <span>Otaknya Belum<br>Belajar Cara Ngerem.</span>
+      </h1>
+      <!-- Mobile-only: image appears here between H1 and subheadline -->
+      <div class="hero-img-mobile">
+        <div class="hero-img-wrap-mobile">
+          <img
+            src="https://drive.google.com/thumbnail?id=1SGosMOHx5EnmTLIWjFz1JnkePRxp-lG2&sz=w800"
+            alt="Ibu dan anak dalam momen yang hangat dan tenang"
+            loading="eager"
+          >
+          <div class="hero-float-badge-mobile">
+            <div class="fbig">7 Menit</div>
+            <div class="fsmall">sehari — itu aja cukup</div>
+          </div>
+        </div>
+      </div>
+      <p class="hero-sub">
+        Panduan aktivasi otak 7 menit sehari buat bantu anak usia 3–10 tahun jadi lebih fokus, lebih kalem, dan punya "tombol jeda" sebelum tantrumnya meledak — tanpa bentakan, tanpa sogokan, tanpa teori parenting yang bikin kepala makin pusing.
+      </p>
+      <div class="hero-cta-wrap">
+        <a href="#mainCta" class="cta-btn">
+          Ya, Aku Mau Mulai Latih Otak Anakku Hari Ini →
+        </a>
+        <div class="cta-btn-sub">
+          <span>Format PDF</span>
+          <span>Akses Selamanya</span>
+          <span>Bisa Mulai Malam Ini</span>
+        </div>
+      </div>
+    </div>
+    <!-- Desktop-only right column -->
+    <div class="hero-right">
+      <div class="hero-img-wrap" id="heroImgWrap">
+        <img
+          src="https://drive.google.com/thumbnail?id=1SGosMOHx5EnmTLIWjFz1JnkePRxp-lG2&sz=w800"
+          alt="Ibu dan anak dalam momen yang hangat dan tenang"
+          loading="eager"
+        >
+      </div>
+      <div class="hero-float-badge">
+        <div class="fbig">7 Menit</div>
+        <div class="fsmall">sehari — itu aja cukup</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ─── PROBLEM SECTION ─── -->
+<section class="problem-section">
+  <div class="problem-inner">
+    <div class="problem-img-wrap fade-up">
+      <img
+        src="https://drive.google.com/thumbnail?id=1sp05FboyY2iFDD3jOKaUIMfPoxOI2KLL&sz=w800"
+        alt="Momen tantrum anak yang relatable"
+        loading="lazy"
+      >
+    </div>
+    <div class="fade-up">
+      <div class="section-label">Kamu Nggak Sendirian</div>
+      <h2 class="section-h2">Coba Jujur. Pernah Nggak Kamu Ngomong Salah Satu dari Ini ke Diri Sendiri?</h2>
+      <div class="problem-quotes">
+        <div class="pquote">"Udah dibilangin berkali-kali. Masih aja nggak dengerin."</div>
+        <div class="pquote">"Belum apa-apa udah nangis. Belum apa-apa udah guling-guling di lantai."</div>
+        <div class="pquote">"Aku udah coba semua cara. Tetap aja sama. Sampai kapan ya kayak gini terus..."</div>
+      </div>
+      <p class="problem-close">
+        Kalau iya — aku mau kamu tahu satu hal dulu.<br><br>
+        <strong>Kamu bukan orang tua yang gagal.</strong><br><br>
+        Kamu cuma belum punya sistem yang tepat buat melatih otaknya. Dan itu bukan salahmu.
+      </p>
+    </div>
+  </div>
+</section>
+
+
+<!-- ─── REFRAME / BIG IDEA ─── -->
+<section class="reframe-section">
+  <div class="container-narrow">
+    <div class="reframe-inner fade-up">
+      <div class="section-label" style="justify-content:center;">Cara Pandang Baru</div>
+      <h2 class="section-h2">Masalahnya Bukan di Karakter Anakmu. Masalahnya Ada di Otaknya yang Belum Terlatih.</h2>
+      <p class="body-lead">
+        Tantrum. Susah fokus. Keras kepala. Nggak bisa diam. Itu bukan tanda anak nakal. Itu tanda bahwa <strong style="color:var(--gold);">otak anakmu belum punya kemampuan untuk ngerem.</strong>
+      </p>
+    </div>
+  </div>
+  <div class="container">
+    <div class="reframe-grid fade-up">
+      <div class="reframe-card before">
+        <span class="reframe-tag before-tag">Cara Lama</span>
+        <ul>
+          <li>Membentak supaya anak diam</li>
+          <li>Menyogok dengan gadget atau jajan</li>
+          <li>Ceramah panjang saat anak tantrum</li>
+          <li>Hukuman pojok tanpa skill pengganti</li>
+          <li>Mengalah karena capek dan lelah</li>
+        </ul>
+      </div>
+      <div class="reframe-arrow">→</div>
+      <div class="reframe-card after">
+        <span class="reframe-tag after-tag">Golden Brain</span>
+        <ul>
+          <li>Latih kemampuan fokus dari dalam</li>
+          <li>Bangun "tombol jeda" sebelum meledak</li>
+          <li>Script respons yang tepat waktu</li>
+          <li>Rutinitas 7 menit yang terasa seperti main</li>
+          <li>Sistem yang bisa diulang setiap hari</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="urgency-box fade-up">
+      <p>Usia 3–10 tahun adalah <strong>jendela emas</strong> perkembangan otak anak. Di masa ini, otaknya masih sangat lentur — kayak tanah liat yang masih basah, gampang banget dibentuk. Kalau kita bantu dia latihan sekarang, fondasi itu bisa kuat seumur hidup.</p>
+    </div>
+  </div>
+</section>
+
+
+<!-- ─── MECHANISM ─── -->
+<section class="mechanism-section">
+  <div class="container" style="text-align:center;">
+    <div class="mechanism-inner">
+      <div class="section-label" style="justify-content:center; color:var(--gold);">Unique Mechanism</div>
+      <h2 class="section-h2" style="color:var(--white); max-width:700px; margin:0 auto 16px;">Kenalan Sama Metode Aktivasi Golden Brain — Sistem Latihan 7 Menit Sehari</h2>
+      <p class="body-lead">Ini bukan tips parenting biasa. Ini bukan "sabar ya Bu" yang ke sekian kalinya. Ini sistem latihan harian dengan 3 komponen utama:</p>
+
+      <div class="mechanism-grid fade-up">
+        <div class="mech-card">
+          <div class="mech-icon blue">🔵</div>
+          <div class="mech-name blue">Komponen 01</div>
+          <div class="mech-title">Focus Switch</div>
+          <p class="mech-desc">Latihan buat bantu anak "pindah gigi" — dari yang tadinya asyik main dan susah dialihkan, jadi bisa masuk ke mode fokus dan siap dengerin instruksimu. Tanpa drama transisi.</p>
+        </div>
+        <div class="mech-card">
+          <div class="mech-icon gold">🟡</div>
+          <div class="mech-name gold">Komponen 02</div>
+          <div class="mech-title">Emotion Brake</div>
+          <p class="mech-desc">Latihan buat kasih otak anak "tombol jeda" — sepersekian detik buat ngerem sebelum rasa marahnya beneran meledak jadi tantrum. Skill ini yang paling sering absen di anak yang gampang meledak.</p>
+        </div>
+        <div class="mech-card">
+          <div class="mech-icon green">🟢</div>
+          <div class="mech-name green">Komponen 03</div>
+          <div class="mech-title">Flexible Brain</div>
+          <p class="mech-desc">Latihan buat bikin otak anak lebih lentur — lebih bisa nerima perubahan, batasan, dan kata "nggak" tanpa langsung berontak kayak dunianya mau kiamat.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ─── SOCIAL PROOF ─── -->
+<section class="proof-section">
+  <div class="container">
+    <div style="text-align:center;" class="fade-up">
+      <div class="section-label" style="justify-content:center;">Kata Mereka</div>
+      <h2 class="section-h2">Ini yang Mulai Dirasakan Orang Tua Setelah Jalanin Metode Ini</h2>
+    </div>
+
+    <div class="proof-grid">
+      <div class="proof-card">
+        <div class="proof-stars">★★★★★</div>
+        <p class="proof-quote">"Hari ke-4 aku udah mau nyerah. Tapi tiba-tiba anakku bilang 'oke Ma' waktu disuruh matiin TV — tanpa drama. Pertama kalinya dalam setahun. Aku langsung nangis."</p>
+        <div class="proof-author">
+          <div class="proof-avatar">SR</div>
+          <div>
+            <div class="proof-name">Sari R.</div>
+            <div class="proof-role">Ibu dari Raka, 6 tahun</div>
+          </div>
+        </div>
+      </div>
+      <div class="proof-card">
+        <div class="proof-stars">★★★★★</div>
+        <p class="proof-quote">"Yang paling berasa buat aku bukan perubahan anak dulu — tapi perubahan aku sendiri. Aku jadi lebih tau harus ngapain. Nggak panik lagi setiap kali tantrum datang."</p>
+        <div class="proof-author">
+          <div class="proof-avatar">DF</div>
+          <div>
+            <div class="proof-name">Dinda F.</div>
+            <div class="proof-role">Ibu dari Naya, 4 tahun</div>
+          </div>
+        </div>
+      </div>
+      <div class="proof-card">
+        <div class="proof-stars">★★★★★</div>
+        <p class="proof-quote">"Anakku tipe yang susah banget disuruh ikut aktivitas apapun. Tapi karena latihannya kayak main, dia malah yang minta duluan. Aku kaget sendiri jujur."</p>
+        <div class="proof-author">
+          <div class="proof-avatar">YP</div>
+          <div>
+            <div class="proof-name">Yuni P.</div>
+            <div class="proof-role">Ibu dari Zaki, 5 tahun</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ─── VALUE STACK ─── -->
+<section class="value-section" id="mainCta">
+  <div class="value-inner">
+    <div class="fade-up">
+      <div class="section-label">Yang Kamu Dapat</div>
+      <h2 class="section-h2">Ini Semua yang Kamu Dapat Hari Ini</h2>
+
+      <div class="value-items">
+        <div class="value-item">
+          <div class="value-icon-wrap">📘</div>
+          <div class="value-text-wrap">
+            <div class="value-item-name">eBook Golden Brain — Panduan Aktivasi Otak Anak Sebelum Usia 10</div>
+            <div class="value-item-desc">Panduan lengkap 7 bab. Isinya sistem, script, dan aktivitas siap pakai buat orang tua yang udah capek nebak-nebak.</div>
+          </div>
+        </div>
+        <div class="value-item">
+          <div class="value-icon-wrap">✅</div>
+          <div class="value-text-wrap">
+            <div class="value-item-name">Checklist "Tanda Otak Anak Butuh Dilatih" <span class="value-badge">BONUS</span></div>
+            <div class="value-item-desc">Isi dalam 5 menit, langsung tau bagian mana yang perlu dilatih duluan. Biasanya ini jadi momen "oh ini gue banget."</div>
+          </div>
+        </div>
+        <div class="value-item">
+          <div class="value-icon-wrap">📅</div>
+          <div class="value-text-wrap">
+            <div class="value-item-name">Rencana Praktik 7 Hari <span class="value-badge">BONUS</span></div>
+            <div class="value-item-desc">Jadwal latihan harian yang clear hari per hari. Nggak perlu bingung mulai dari mana.</div>
+          </div>
+        </div>
+        <div class="value-item">
+          <div class="value-icon-wrap">📊</div>
+          <div class="value-text-wrap">
+            <div class="value-item-name">Checklist, Script & Tracker 14 Hari <span class="value-badge">BONUS</span></div>
+            <div class="value-item-desc">Termasuk script kalimat siap pakai saat anak mulai tantrum — bisa langsung dicoba malam ini juga.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="value-mockup-side fade-up">
+      <div class="mockup-main">
+        <img
+          src="https://drive.google.com/thumbnail?id=1BfXIqAnAqKNS-LQIR9TnyP3WvxV7mDs5&sz=w800"
+          alt="Mockup eBook Golden Brain"
+          loading="lazy"
+        >
+      </div>
+      <div class="value-price-box">
+        <div class="price-label">Harga Hari Ini</div>
+        <div class="price-main"><span>Rp</span>127.000</div>
+        <div class="price-sub">Lebih murah dari satu sesi konsultasi</div>
+        <a href="#" class="price-cta">
+          Ya, Aku Mau Mulai Latih Otak Anakku →
+        </a>
+        <div class="trust-badges">
+          <span class="trust-badge">PDF langsung di HP</span>
+          <span class="trust-badge">Akses selamanya</span>
+          <span class="trust-badge">Bisa mulai malam ini</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ─── HOW IT WORKS ─── -->
+<section class="how-section">
+  <div class="container" style="text-align:center;">
+    <div class="fade-up">
+      <div class="section-label" style="justify-content:center;">Cara Mulainya</div>
+      <h2 class="section-h2">Mulainya Simpel Banget. Cuma 3 Langkah.</h2>
+    </div>
+    <div class="how-steps fade-up">
+      <div class="how-step">
+        <div class="how-num">1</div>
+        <div class="how-step-day">Hari 1</div>
+        <div class="how-step-title">Baca & Reset Cara Pandangmu</div>
+        <p class="how-step-desc">Baca bab 1–3 dulu. Dalam kurang dari sejam, kamu bakal ngerti kenapa cara lama sering nggak mempan — dan apa yang perlu diubah.</p>
+      </div>
+      <div class="how-step">
+        <div class="how-num">2</div>
+        <div class="how-step-day">Mulai Hari 2</div>
+        <div class="how-step-title">Jalanin Latihan 7 Menit</div>
+        <p class="how-step-desc">Ikutin rutinitas harian Golden Brain. Anakmu nggak harus sempurna dari hari pertama. Yang penting mulai. Sedikit-sedikit, otaknya mulai dilatih.</p>
+      </div>
+      <div class="how-step">
+        <div class="how-num">3</div>
+        <div class="how-step-day">Hari 7–14</div>
+        <div class="how-step-title">Pantau Perubahan Kecilnya</div>
+        <p class="how-step-desc">Pakai tracker buat catat sinyal-sinyal kecil: tantrum lebih pendek, anak lebih cepat tenang, atau mau dengerin setelah dipanggil 2 kali — bukan 10 kali.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ─── FAQ ─── -->
+<section class="faq-section">
+  <div class="container-narrow">
+    <div style="text-align:center;" class="fade-up">
+      <div class="section-label" style="justify-content:center;">FAQ</div>
+      <h2 class="section-h2">Masih Ada yang Mau Ditanyain?</h2>
+    </div>
+    <div class="faq-grid fade-up">
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          Anakku susah banget diajak ikut aktivitas apapun. Tetap bisa jalan?
+          <span class="faq-arrow">▼</span>
+        </button>
+        <div class="faq-a">Justru metode ini dibuat buat anak yang kayak gitu. Latihannya dirancang kayak permainan, bukan pelajaran tambahan. Anakmu nggak harus duduk sempurna atau langsung kooperatif. Mulai sebisanya dulu — hasilnya akan tumbuh dari sana.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          Berapa lama sampai mulai kerasa perubahannya?
+          <span class="faq-arrow">▼</span>
+        </button>
+        <div class="faq-a">Di hari pertama, kamu langsung punya respons yang lebih jelas waktu anak mulai tantrum. Dalam 7–14 hari, sebagian orang tua mulai ngeliat sinyal perubahan kecil. Tantrum lebih pendek, anak lebih cepat tenang, lebih mau dengerin.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          Cocok buat anak yang mungkin ada kondisi tertentu kayak ADHD?
+          <span class="faq-arrow">▼</span>
+        </button>
+        <div class="faq-a">Golden Brain bukan terapi medis dan nggak mendiagnosis kondisi apapun. Tapi latihan fokus, kontrol diri, dan regulasi emosi itu bermanfaat buat semua anak usia 3–10 tahun. Kalau anakmu ada kondisi spesifik, tetap konsultasikan ke profesional ya.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          Aku orang tua yang super sibuk. Realistis nggak buat aku?
+          <span class="faq-arrow">▼</span>
+        </button>
+        <div class="faq-a">Golden Brain memang dibuat buat orang tua yang capek — bukan buat orang tua yang banyak waktu luangnya. Cukup 7 menit sehari. Itu memang serius, bukan basa-basi. Bisa dilakukan pagi, sebelum belajar, atau sebelum tidur.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ─── CLOSING ─── -->
+<section class="closing-section">
+  <div class="closing-bg">
+    <img
+      src="https://drive.google.com/thumbnail?id=1bnPRHmbgYdAPvy1FSB3kYN2ZEn1xINgT&sz=w1200"
+      alt="Background closing section"
+      loading="lazy"
+    >
+  </div>
+  <div class="closing-overlay"></div>
+  <div class="closing-content fade-up">
+    <div class="section-label" style="justify-content:center; color:var(--gold);">Satu Pertanyaan Terakhir</div>
+    <h2 class="section-h2">Sebelum Kamu Tutup Halaman Ini...</h2>
+    <p>Usia 3–10 tahun adalah <strong>jendela emas</strong> perkembangan otak anak. Di masa ini, otaknya masih sangat plastis — sangat mudah dibentuk, sangat mudah dilatih.</p>
+    <p>Tapi jendela itu nggak terbuka selamanya.</p>
+    <p>Kamu nggak harus jadi orang tua yang sempurna. Kamu nggak harus punya waktu banyak. Kamu cuma perlu <strong>mulai dari 7 menit hari ini.</strong></p>
+    <div class="closing-cta-wrap">
+      <a href="#mainCta" class="cta-btn">
+        Ya, Aku Mau Mulai Latih Otak Anakku Hari Ini →
+      </a>
+      <div class="cta-btn-sub" style="justify-content:center; margin-top:14px;">
+        <span style="color:rgba(255,255,255,0.45);">Rp127.000 · Akses Selamanya · Mulai Malam Ini</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ─── FOOTER ─── -->
+<footer>
+  <p>© 2025 Golden Brain. Panduan Aktivasi Otak Anak Sebelum Usia 10.</p>
+  <p style="margin-top:8px;">
+    <a href="#">Syarat & Ketentuan</a> · <a href="#">Kebijakan Privasi</a> · <a href="#">Hubungi Kami</a>
+  </p>
+</footer>
+
+
+<script>
+  // Sticky Header
+  const stickyHeader = document.getElementById('stickyHeader');
+  window.addEventListener('scroll', () => {
+    stickyHeader.classList.toggle('visible', window.scrollY > 600);
+  }, { passive: true });
+
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        const el = entry.target;
+        const siblings = [...el.parentElement.children].filter(c => c.classList.contains('fade-up'));
+        const idx = siblings.indexOf(el);
+        el.style.transitionDelay = `${idx * 0.1}s`;
+        el.classList.add('visible');
+        observer.unobserve(el);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  // Proof cards stagger
+  const proofObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const cards = entry.target.querySelectorAll('.proof-card');
+        cards.forEach((card, i) => {
+          setTimeout(() => {
+            card.style.transition = `opacity 0.5s ease ${i*0.1}s, transform 0.5s ease ${i*0.1}s`;
+            card.classList.add('visible');
+          }, i * 80);
+        });
+        proofObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  const proofGrid = document.querySelector('.proof-grid');
+  if (proofGrid) proofObserver.observe(proofGrid);
+
+  // Hero parallax
+  const heroImg = document.querySelector('#heroImgWrap img');
+  if (heroImg) {
+    window.addEventListener('scroll', () => {
+      const scrolled = window.scrollY;
+      if (scrolled < window.innerHeight) {
+        heroImg.style.transform = `translateY(${scrolled * 0.12}px)`;
+      }
+    }, { passive: true });
+  }
+
+  // FAQ toggle
+  function toggleFaq(btn) {
+    const item = btn.parentElement;
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item.open').forEach(i => i.classList.remove('open'));
+    if (!isOpen) item.classList.add('open');
+  }
+
+  // Smooth scroll for anchor links
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+</script>
+</body>
+</html>
